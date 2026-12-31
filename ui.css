@@ -289,3 +289,4 @@ body:is([data-k=selesai],[data-k=gagal]) #hud{display:none}
 body[data-k]:not([data-k='']) :is(#dindingAtap,#pulihkan){display:none}
 @media(max-height:480px){#samping{grid-template-rows:repeat(4,auto);grid-auto-flow:column;direction:rtl;column-gap:10px}}
 @media(max-height:480px){#buat form{padding:10px 18px 12px}#buat h2{font-size:22px;margin:0 0 4px}#buat .kr2 img{height:clamp(66px,calc(100dvh - 268px),104px);width:100%;object-fit:contain;object-position:50% 100%}#buat label{margin-top:4px}#buat input{height:40px;margin-bottom:6px}#buat .ok3{margin-top:4px}}
+#mulai{white-space:nowrap;min-width:244px}

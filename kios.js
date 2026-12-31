@@ -85,14 +85,16 @@ window.buatKios = function (THREE, { scene, toko, dinding, renderer, contoh, SUA
   }
   async function geserPintu(T, a, b, d) { if (kayu) { await luar.geserPapan(T, b > a, x => { pintu = x; }); pintu = b; await T.ke(...DEPAN, PI); return; } const ulur = y => { T.mau.Ka = { g: V(.36, y, 2.46), a: V(0, .4, 1).normalize(), tipe: 'raih' }; T.mau.Ki = { g: V(-.06, y, 2.46), a: V(0, .4, 1).normalize(), tipe: 'raih' }; }; if (b > a) { T.mauCondong = .60; ulur(.38); await jeda(.55); } SUARA.rolling(d); await animasi(d, t => { pintu = a + (b - a) * halus(t); const y = Math.min(1.95, .38 + pintu * RY); if (y < 1.9) { ulur(y); } else T.mau.Ka = T.mau.Ki = null; T.mauCondong = .85 * Math.max(0, 1 - y / 1.25); }); T.mau.Ka = T.mau.Ki = null; T.mauCondong = T.mauTunduk = 0; }
   // datang dari luar, membuka kunci, lalu ruangannya terbuka saat ia melangkah masuk
+  // sudah berdiri di depan pintu utama, menghadap ke pintunya
+  function siapDepan(T) { T.taruh(.145, 2.84, PI); T.g.visible = true; T.gerak(.02); }
   async function datang(T, KASIR) {
     // papan atau rolling door cukup dibuka sekali di awal cerita; sesudah itu yang dipakai pintu utamanya
-    setTampil(false); ayun.pegang = true; ayun.dorong = 0; pintu = 1; ruang = 0; padam = true; T.mau.Ka = T.mau.Ki = T.bawa = null; T.taruh(6.4, 4.95, -PI / 2); T.g.visible = true; T.gerak(.02); await T.ke(...DEPAN, PI, [], [[1.6, 4.95]]);
+    setTampil(false); ayun.pegang = true; ayun.dorong = 0; pintu = 1; ruang = 0; padam = true; T.mau.Ka = T.mau.Ki = T.bawa = null; siapDepan(T); await jeda(.5);
     await masukToko(T, KASIR, 0);
   }
   async function masukToko(T, KE, hadap) {
     // kedua tangan mendorong daun pintu ke dalam, badannya masuk lewat pintu, baru sesudah itu dinding dan atapnya menghilang
-    ayun.pegang = true; ayun.dorong = 0; await T.langkah(.145, 2.84, PI); const pegang = () => { for (const [n, s] of [['Ka', 1], ['Ki', -1]]) T.mau[n] = { g: ayun.gagang(s), a: V(0, .5, 1).normalize(), tipe: 'raih' }; }; if (ayun.gagang) pegang(); T.mauCondong = .10; await jeda(.4); SUARA.pintu(); SUARA.bel(); await animasi(.7, t => { ayun.dorong = .42 * halus(t); if (ayun.gagang) pegang(); });
+    ayun.pegang = true; ayun.dorong = 0; if (Math.hypot(T.x - .145, T.z - 2.84) > .03) await T.langkah(.145, 2.84, PI); const pegang = () => { for (const [n, s] of [['Ka', 1], ['Ki', -1]]) T.mau[n] = { g: ayun.gagang(s), a: V(0, .5, 1).normalize(), tipe: 'raih' }; }; if (ayun.gagang) pegang(); T.mauCondong = .10; await jeda(.4); SUARA.pintu(); SUARA.bel(); await animasi(.7, t => { ayun.dorong = .42 * halus(t); if (ayun.gagang) pegang(); });
     T.mau.Ka = T.mau.Ki = null; T.mauCondong = 0; ayun.dorong = 1; let sampaiD = false; const masuk = T.ke(...KE, hadap).then(() => { sampaiD = true; }); while (!sampaiD && T.z > 1.35) await jeda(.05); ayun.pegang = false; padam = false; SUARA.nyala(); await jeda(.5); await animasi(1.25, t => { ruang = t; }); ruang = 1; await masuk;
   }
   // langsung keluar lewat pintu utama, lampu dimatikan, pintunya dikunci, lalu pergi. awal = titik jalan dari tempat duduknya
@@ -103,5 +105,5 @@ window.buatKios = function (THREE, { scene, toko, dinding, renderer, contoh, SUA
   setTampil(false); atur(); const isiAtap = [...atap.children]; return { atur, datang, pulang, pajangan,
     async bukaPertama(T, KE, hadap) { padam = true; ayun.pegang = true; ayun.dorong = 0; pintu = ruang = 0; await T.ke(...DEPAN, PI); await kunci(T, true); await geserPintu(T, 0, 1, 1.7); await jeda(.15); await masukToko(T, KE, hadap); }, pasang(l) { luar = l; luar.papan = scene.children.find(o => o === l.papanK) || l.papanK; atap.add(l.seng); l.seng.position.y = -.02; }, mode(x) { kayu = x; lama = ''; }, atap(x) { sengTua = x; for (const o of isiAtap) o.visible = !x; luar.seng.visible = x; lama = ''; }, tulisPintu() { const c = tirai.t.image, g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); lukisPintu(g, c.width, c.height); tirai.t.needsUpdate = true; },
     // melihat hasil renovasi dari luar sebentar, lalu kembali ke dalam
-    intip(tutup) { return new Promise(ok => { if (intipan || ruang < 1) return ok(); intipan = { t: performance.now(), tutup, ok }; }); }, get mengintip() { return !!intipan; }, ayun, get tampil() { return tampil; }, set tampil(x) { setTampil(x); }, get papan() { return kayu; }, get terbuka() { return pintu; }, get ruang() { return min(ruang, 1 - lapis); }, get padam() { return padam; }, papanBuka() { pintu = 1; }, set langsung(x) { padam = !x; pintu = ruang = x; ayun.pegang = !x; ayun.dorong = 0; } };
+    intip(tutup) { return new Promise(ok => { if (intipan || ruang < 1) return ok(); intipan = { t: performance.now(), tutup, ok }; }); }, get mengintip() { return !!intipan; }, ayun, get tampil() { return tampil; }, set tampil(x) { setTampil(x); }, get papan() { return kayu; }, get terbuka() { return pintu; }, get ruang() { return min(ruang, 1 - lapis); }, get padam() { return padam; }, papanBuka(T) { pintu = 1; if (T) siapDepan(T); }, set langsung(x) { padam = !x; pintu = ruang = x; ayun.pegang = !x; ayun.dorong = 0; } };
 };
