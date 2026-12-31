@@ -474,6 +474,7 @@ async function sampaiPas(L, tulis) {                                    // diula
   $('bar').hidden = true; return true;
 }
 // --- obeng: tiap baut diklik, lalu diputar tiga kali lewat tantangan melingkar. Tiga kali meleset di baut yang sama = dol
+const CEPAT = [1, 1, 1, .70, .63, .57];                                  // lama satu putaran jarum menurut level skill barangnya: mulai level 3 makin cepat
 const OBENG = ['plus', 'bintang'], TANPA_BAR = ['cungkil', 'pinset'];
 function kenaliBaut(L) {                                                 // mencari baut yang digerakkan langkah ini dan rentang gerakannya, dengan mencoba gerak(p) tanpa digambar
   const C = []; window.CATAT = []; for (let k = 0; k <= 100; k++) { CATAT.length = 0; L.gerak(k / 100); const c = CATAT[0]; if (c && c.p > 0 && c.p < 1) C.push([k / 100, c.p, c]); } window.CATAT = null; L.gerak(0); if (C.length < 2) return null;
@@ -488,7 +489,7 @@ function lingkaran(z, titik) {                                            // sat
 function tempatLingkaran(t) { const [x, y] = diLayar(diBarang(t)), r = innerWidth < 700 || innerHeight < 480 ? 84 : 104, atas = innerHeight < 480 ? r : r + 96; $('putaran').style.transform = `translate(${THREE.MathUtils.clamp(x, r, innerWidth - r)}px,${THREE.MathUtils.clamp(y, atas, innerHeight - r - 54)}px)`; }
 const hijauBaru = z => { for (let k = 0; k < 60; k++) { z.g0 = .02 + Math.random() * (.96 - z.lebar); const jauh = (z.g0 - z.x + 1) % 1; if (jauh > .26 && jauh < .80) return; } };
 async function putarBaut(L, b, no, dari, tulis) {
-  const t = b.titik(), z = { x: Math.random(), lebar: Math.min(.42, USAHA.lebar(L.alat, L.pas.lebar) * 1.15), periode: L.pas.tempo * 1.35 * USAHA.tempo() }; let kena = 0, meleset = 0; const titik = [...$('pTitik').children], kata = k => { $('pKata').textContent = k; }, isi = () => titik.forEach((o, i) => { o.className = i < kena ? 'isi' : ''; }); isi(); kata(`Baut ${no} dari ${dari}`);
+  const t = b.titik(), z = { x: Math.random(), lebar: Math.min(.42, USAHA.lebar(L.alat, L.pas.lebar) * 1.15), periode: L.pas.tempo * 1.35 * USAHA.tempo() * CEPAT[SKILL.dari(S.kunci)] }; let kena = 0, meleset = 0; const titik = [...$('pTitik').children], kata = k => { $('pKata').textContent = k; }, isi = () => titik.forEach((o, i) => { o.className = i < kena ? 'isi' : ''; }); isi(); kata(`Baut ${no} dari ${dari}`);
   while (kena < 3) {
     hijauBaru(z); if (await lingkaran(z, t)) { kena++; isi(); $('putaran').className = 'pas'; SUARA.putaran(kena); kata(kena < 3 ? `Putaran ${kena} dari 3` : 'Bautnya lepas'.replace('lepas', b.pasang ? 'kencang' : 'lepas')); await jalankan(L, b.r0 + (b.r1 - b.r0) * (kena - 1) / 3, b.r0 + (b.r1 - b.r0) * kena / 3, .30, t); if (kena === 3) SUARA.lepas(); continue; }
     meleset++; $('putaran').className = 'luput'; if (meleset < 3) { SUARA.slip(); z.lebar = Math.max(.09, z.lebar * USAHA.menipis(.88)); kata(`Meleset ${meleset} dari 3`); const p = G.p; await animasi(.42, q => { L.gerak(Math.max(b.r0, p - Math.sin(Math.PI * q) * (b.r1 - b.r0) * .10)); tempatLingkaran(t); }); continue; }

@@ -12,7 +12,7 @@ window.SKILL = (() => {
   // [nama, ikon, warna, harga kursus pembuka, keterangan]
   const BIDANG = { hp: ['Servis HP', 'ponsel', '#e7b7a0', 0, 'Semua servis HP'], laptop: ['Servis laptop', 'sLaptop', '#b9d3e8', 0, 'Membersihkan dan ganti layar'], rumah: ['Rumah tangga', 'sKipas', '#bfe0c2', 1500000, 'Kipas angin'], radio: ['Elektronik', 'sRadio', '#f2d08a', 3000000, 'Radio, konsol, dan printer'], besar: ['Alat besar', 'sAir', '#cfc4e6', null, 'Kulkas, AC, dan mesin cuci'] };
   const SYARAT = { port: ['hp', 1], hp: ['hp', 1], baterai: ['hp', 1], tombolKeras: ['hp', 1], tombolLayar: ['hp', 1], air: ['hp', 2], laptop: ['laptop', 1], layar: ['laptop', 2], kipasDebu: ['rumah', 1], kipasMacet: ['rumah', 2], radioKresek: ['radio', 1], radioMati: ['radio', 2], konsol: ['radio', 2], printerMacet: ['radio', 2], printerBuram: ['radio', 3] };
-  const LEVEL = ['', 'Servis ringan', 'Ganti komponen', 'Servis berat, dan servis auto terbuka', 'Hijau lebih lebar, auto lebih cepat', 'Ahli: bayaran naik 15%'];
+  const LEVEL = ['', 'Servis ringan', 'Ganti komponen', 'Servis berat, auto terbuka, obeng berputar lebih cepat', 'Hijau lebih lebar, auto lebih cepat', 'Ahli: bayaran naik 15%'];
   const xp = b => D().skill[b] ?? -1, lv = b => { const x = xp(b); return x < 0 ? 0 : TANGGA.filter(t => x >= t).length; }, dari = k => lv(SYARAT[k][0]), bisa = k => dari(k) >= SYARAT[k][1];
   function tambah(k, n) {                                                   // n = 3 untuk servis sendiri, 1 untuk auto
     const b = SYARAT[k][0], a = lv(b); if (!a) return; D().skill[b] += n; const c = lv(b); if (c > a) { GAME.SUARA.token(); USAHA.kabar(USAHA.ikonK('bintang'), `${BIDANG[b][0]} naik ke level ${c}`, LEVEL[c] + '.'); }

@@ -1,9 +1,11 @@
 'use strict';
 // ============ JALANAN: cuaca, kendaraan, dan warga di luar toko ============
 // CUACA.mendung dan CUACA.hujan bernilai 0..1. Rencananya dibuat acak sekali untuk tiap hari.
-window.CUACA = { mendung: 0, hujan: 0, kilat: 0, hari: 0, rencana: null, atur(D, dt) {
-  if (this.hari !== D.hari) { this.hari = D.hari; const R = Math.random, buat = (a, x) => ({ a, b: 18 + R() * 22, h: R() < x ? 45 + R() * 70 : 0, c: 18 + R() * 30 }); this.rencana = []; if (D.jam < 480 && R() < .35) this.rencana.push({ a: 325 + R() * 30, b: 12, h: 55 + R() * 70, c: 20 });      // kadang hujannya sudah turun sejak subuh
-    if (R() < .88) { const p = buat(490 + R() * 230, .88); this.rencana.push(p); const lagi = p.a + p.b + p.h + p.c + 45 + R() * 120; if (R() < .5 && lagi < 930) this.rencana.push(buat(lagi, .85)); } this.kabar = 0; }      // sekitar 8 dari 10 hari hujan, kadang dua kali
+window.CUACA = { mendung: 0, hujan: 0, kilat: 0, hari: 0, LAMA: 180, rencana: null, atur(D, dt) {
+  if (this.hari !== D.hari) { this.hari = D.hari; this.kabar = 0; const R = Math.random, subuh = D.jam < 480 && R() < .30;
+    // sekali hujan lamanya 3 jam waktu game, paling banyak sekali sehari: kadang sejak subuh, biasanya siang, dan selalu reda sebelum toko tutup. Sekitar 8 dari 10 hari hujan
+    if (!D.cuaca || D.cuaca.hari !== D.hari) { const b = subuh ? 12 : 18 + R() * 22, a = subuh ? 348 + R() * 30 : 490 + R() * 300; D.cuaca = { hari: D.hari, rencana: subuh || R() < .92 ? [{ a, b, h: subuh || R() < .88 ? this.LAMA : 0, c: 18 + R() * 30 }] : [] }; }
+    this.rencana = D.cuaca.rencana; }
   const j = D.jam; let m = 0, h = 0; for (const p of this.rencana) { const t = j - p.a; if (t > 0 && t < p.b + p.h + p.c) m = 1; if (p.h && t > p.b && t < p.b + p.h) h = 1; }
   if (j > 1060) m = h = 0; const u = (x, ke, l) => x + Math.max(-dt / l, Math.min(dt / l, ke - x)); this.mendung = u(this.mendung, m, 7); this.hujan = u(this.hujan, h, 5);
   if (h && this.kabar !== 1) { this.kabar = 1; USAHA.kabar(USAHA.ikonK('hujan'), 'Mulai hujan', 'Pelanggan bisa lebih sepi sampai reda.'); } if (!h && this.kabar === 1) { this.kabar = 2; USAHA.kabar(USAHA.ikonK('hujan'), 'Hujan reda', 'Pelanggan mulai berdatangan lagi.'); } } };
