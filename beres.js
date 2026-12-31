@@ -36,7 +36,7 @@ window.BERES = (() => {
     else { CERITA.gelap('Sebentar', 'Membuka toko'); await gantiPemain(jk, 'kota'); const T = adegan.teknisi; T.taruh(.55, .95, -Math.PI / 4 * 3); T.g.visible = true; T.gerak(.02); KIOS.langsung = 1; CERITA.gelap(null); }
     G.state = 'beres'; if (dariProlog) { await jeda(1.1); await CERITA.kataku('Ya ampun. Tiga tahun ditinggal, jadinya begini.', 'Radio Kakek masih di tempatnya. Alat-alat Bapak juga masih ada beberapa.', `Uang saya tinggal ${rp(G.uang)}. Cukup buat merapikan seadanya dulu. Barang yang tidak terpakai saya jual saja.`); }
     aktif = true; lama = ''; w.hidden = false; tulis(); await new Promise(ok => { selesai = ok; });
-    aktif = false; w.hidden = true; tutup(); await CERITA.kataku('Nah, begini sudah lumayan. Besok pagi tokonya saya buka lagi, Pak, Kek.'); d.tahap = 'buka'; USAHA.simpan(); CERITA.gelap('Keesokan harinya', KALENDER.lengkap(1)); await gantiPemain(jk); KIOS.langsung = 0; KIOS.papanBuka(); d.jam = 360; await jeda(2.6); CERITA.gelap(null);
+    aktif = false; w.hidden = true; tutup(); await CERITA.kataku('Nah, begini sudah lumayan. Besok pagi tokonya saya buka lagi, Pak, Kek.'); d.tahap = 'buka'; USAHA.simpan(); CERITA.gelap('Keesokan harinya', KALENDER.lengkap(1)); await gantiPemain(jk); KIOS.langsung = 0; d.jam = 360; await jeda(2.6); CERITA.gelap(null);
   }
   bBeli.onclick = () => { if (sibuk) return; GAME.SUARA.klik(); tutup(); USAHA.bukaTab('reno'); }; bBuka.onclick = () => { if (sibuk || bBuka.disabled) return; GAME.SUARA.klik(); selesai(); };
   return { mulai, tiap, kerjakan, get aktif() { return aktif; } };

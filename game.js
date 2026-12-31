@@ -289,7 +289,7 @@ async function santaiMalam() {
 }
 async function pulangKost() {
   const T = adegan.teknisi, n = $('gelap'); await sampai(() => !adegan.pelanggan.some(p => p.g.visible && p.z < 3.4)); const jalanK = await santaiMalam(); PONSEL.tutup(); const sejak = jam; if (kurirJalan()) berita('Toko tutup', 'Menunggu kurir', 'Barangnya sebentar lagi sampai'); await sampai(() => jam - sejak > 45 || !kurirJalan()); berita('', ''); USAHA.akhirHari(); G.santai = ''; G.lowong = false; G.tutup = true; G.state = 'luar';
-  { const D = USAHA.D, a = D.jam; animasi(7, t => { D.jam = a + (Math.max(a, 1138) - a) * t; }); } await KIOS.pulang(T, jalanK || []); n.firstChild.textContent = 'Pulang ke rumah'; n.lastChild.textContent = KALENDER.lengkap(USAHA.D.hari); n.className = 'gelap'; SUARA.malam(); await jeda(2.6); KIOS.papanBuka(T); USAHA.pagi(); await jeda(.4); n.className = ''; await bukaKios();
+  { const D = USAHA.D, a = D.jam; animasi(7, t => { D.jam = a + (Math.max(a, 1138) - a) * t; }); } await KIOS.pulang(T, jalanK || []); n.firstChild.textContent = 'Pulang ke rumah'; n.lastChild.textContent = KALENDER.lengkap(USAHA.D.hari); n.className = 'gelap'; SUARA.malam(); await jeda(2.6); T.taruh(6.4, 4.95, -Math.PI / 2); USAHA.pagi(); await jeda(.4); n.className = ''; await bukaKios();
 }
 // --- minum kopi: berjalan ke pojok kopi, menyeduh, lalu tiga tegukan yang mengisi energi
 async function ngopi(gratis) {

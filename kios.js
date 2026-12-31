@@ -88,8 +88,9 @@ window.buatKios = function (THREE, { scene, toko, dinding, renderer, contoh, SUA
   // sudah berdiri di depan pintu utama, menghadap ke pintunya
   function siapDepan(T) { T.taruh(.145, 2.84, PI); T.g.visible = true; T.gerak(.02); }
   async function datang(T, KASIR) {
-    // papan atau rolling door cukup dibuka sekali di awal cerita; sesudah itu yang dipakai pintu utamanya
-    setTampil(false); ayun.pegang = true; ayun.dorong = 0; pintu = 1; ruang = 0; padam = true; T.mau.Ka = T.mau.Ki = T.bawa = null; siapDepan(T); await jeda(.5);
+    // lanjut dari layar judul: rolling door atau papannya sudah terbuka (papanBuka), jadi langsung ke pintu utama. Berangkat dari rumah: berjalan ke toko, lalu membuka yang semalam ditutup
+    const lanjut = pintu >= 1; setTampil(false); ayun.pegang = true; ayun.dorong = 0; ruang = 0; padam = true; T.mau.Ka = T.mau.Ki = T.bawa = null; if (lanjut) { siapDepan(T); await jeda(.5); }
+    else { pintu = 0; T.taruh(6.4, 4.95, -PI / 2); T.g.visible = true; T.gerak(.02); await T.ke(...DEPAN, PI, [], [[1.6, 4.95]]); await kunci(T, true); await geserPintu(T, 0, 1, 1.7); await jeda(.15); }
     await masukToko(T, KASIR, 0);
   }
   async function masukToko(T, KE, hadap) {
@@ -97,10 +98,10 @@ window.buatKios = function (THREE, { scene, toko, dinding, renderer, contoh, SUA
     ayun.pegang = true; ayun.dorong = 0; if (Math.hypot(T.x - .145, T.z - 2.84) > .03) await T.langkah(.145, 2.84, PI); const pegang = () => { for (const [n, s] of [['Ka', 1], ['Ki', -1]]) T.mau[n] = { g: ayun.gagang(s), a: V(0, .5, 1).normalize(), tipe: 'raih' }; }; if (ayun.gagang) pegang(); T.mauCondong = .10; await jeda(.4); SUARA.pintu(); SUARA.bel(); await animasi(.7, t => { ayun.dorong = .42 * halus(t); if (ayun.gagang) pegang(); });
     T.mau.Ka = T.mau.Ki = null; T.mauCondong = 0; ayun.dorong = 1; let sampaiD = false; const masuk = T.ke(...KE, hadap).then(() => { sampaiD = true; }); while (!sampaiD && T.z > 1.35) await jeda(.05); ayun.pegang = false; padam = false; SUARA.nyala(); await jeda(.5); await animasi(1.25, t => { ruang = t; }); ruang = 1; await masuk;
   }
-  // langsung keluar lewat pintu utama, lampu dimatikan, pintunya dikunci, lalu pergi. awal = titik jalan dari tempat duduknya
+  // langsung keluar lewat pintu utama, lampu dimatikan, rolling door atau papannya ditutup dan dikunci, lalu pergi. awal = titik jalan dari tempat duduknya
   async function pulang(T, awal = []) {
-    T.mau.Ka = T.mau.Ki = T.bawa = null; T.mauCondong = T.mauTunduk = 0; let di = false; const k = T.ke(.145, 2.88, PI, [], awal).then(() => { di = true; }), a = 1 - lapis; await animasi(.9, t => { ruang = min(a, 1 - t); }); ruang = 0; setTampil(false);
-    while (!di && T.z < 2.55) await jeda(.05); padam = true; SUARA.padam(); await k; ayun.pegang = true; ayun.dorong = 0; await jeda(.35); if (ayun.gagang) T.mau.Ka = { g: ayun.gagang(1), a: V(0, .5, 1).normalize(), tipe: 'raih' }; T.mauCondong = .10; await jeda(.45); SUARA.kunci(); await jeda(.65); T.mau.Ka = null; T.mauCondong = 0; const j = T.ke(7.5, 4.30, PI / 2, [], [[1.6, 4.30]]); await jeda(2.6); return j;
+    T.mau.Ka = T.mau.Ki = T.bawa = null; T.mauCondong = T.mauTunduk = 0; let di = false; const k = T.ke(...DEPAN, PI, [], awal).then(() => { di = true; }), a = 1 - lapis; await animasi(.9, t => { ruang = min(a, 1 - t); }); ruang = 0; setTampil(false);
+    while (!di && T.z < 2.55) await jeda(.05); padam = true; SUARA.padam(); await k; ayun.pegang = true; ayun.dorong = 0; await jeda(.7); await geserPintu(T, 1, 0, 1.5); await kunci(T, false); T.mauCondong = 0; const j = T.ke(7.5, 4.30, PI / 2, [], [[1.6, 4.30]]); await jeda(2.6); return j;
   }
   setTampil(false); atur(); const isiAtap = [...atap.children]; return { atur, datang, pulang, pajangan,
     async bukaPertama(T, KE, hadap) { padam = true; ayun.pegang = true; ayun.dorong = 0; pintu = ruang = 0; await T.ke(...DEPAN, PI); await kunci(T, true); await geserPintu(T, 0, 1, 1.7); await jeda(.15); await masukToko(T, KE, hadap); }, pasang(l) { luar = l; luar.papan = scene.children.find(o => o === l.papanK) || l.papanK; atap.add(l.seng); l.seng.position.y = -.02; }, mode(x) { kayu = x; lama = ''; }, atap(x) { sengTua = x; for (const o of isiAtap) o.visible = !x; luar.seng.visible = x; lama = ''; }, tulisPintu() { const c = tirai.t.image, g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); lukisPintu(g, c.width, c.height); tirai.t.needsUpdate = true; },
