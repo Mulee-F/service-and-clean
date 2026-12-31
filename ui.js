@@ -91,6 +91,6 @@ window.UI = (() => {
   }
   let kepala = null; setInterval(segarkan, 50);
   // --- yang tetap: tombol suara, lampu rusak pindah ke kartu tantangan, tombol awal
-  const su = $('suara'); su.className = 'kt'; h.after($('tJeda')); const rs = $('rusak'); rs.lastElementChild.className = 'lp'; $('barAtas').append(rs); $('pulihkan').className = 'kt'; tombol($('mulai')); tombol($('gLanjut'));
+  const su = $('suara'); su.className = 'kt'; h.after($('tJeda')); const rs = $('rusak'); rs.lastElementChild.className = 'lp'; $('barAtas').append(rs); $('pulihkan').className = $('dindingAtap').className = 'kt'; tombol($('mulai')); tombol($('gLanjut'));
   return { layani, titipKan, SERVIS, NAMA_T, kartu, tombol, set nota(x) { nota = x; }, suara: bisu => { su.innerHTML = ik(bisu ? 'bisu' : 'suara'); su.setAttribute('aria-label', 'Suara'); su.title = bisu ? 'Suara mati' : 'Suara nyala'; } };
 })();
