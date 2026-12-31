@@ -150,8 +150,8 @@ window.buatHPLain = function (M, H) {
     lapisAwal() { H.pasangDi(lama, ENG.x, ENG.y, 0, 0); H.pasangDi(U, ENG.x, ENG.y, 0, 0); }, alasPort, selotip, siapkanBodi, KOTOR,
     normal() { batLama.visible = false; batBaru.position.copy(PB); batBaru.rotation.set(0, 0, 0); colokBaru.visible = false; serat.forEach(o => { o.visible = false; }); perekat.forEach(m => { m.visible = false; }); kabelCas.visible = false; tampilUji(''); for (const l of [AIR, AIR_D, KARAT, DEBU_P, LEMBAP]) l.hilang(); },
     KERJA: {
-      baterai: kerja({ kunci: 'baterai', nama: 'Ganti baterai HP', LANGKAH: LANGKAH_B, tata: TATA_B, baki: true, bagian: { hp: B.Rangka, lama: batLama, baru: batBaru }, ulang() { awal({ bat: 'lama' }); colokBaru.visible = true; } }),
-      port: kerja({ kunci: 'port', nama: 'Bersihkan port cas', LANGKAH: LANGKAH_P, tata: TATA_P, bagian: { hp: B.Rangka }, dasar: () => (hp.position.y > .4 ? TEGAK.clone().add(HPX) : HPX), penyangga: true, ulang() { awal({ port: true }); berdiri(0); colokBaru.visible = true; } }),
+      baterai: kerja({ daya: H.matikanHP(U.nyala, layarBaru, 1), kunci: 'baterai', nama: 'Ganti baterai HP', LANGKAH: LANGKAH_B, tata: TATA_B, baki: true, bagian: { hp: B.Rangka, lama: batLama, baru: batBaru }, ulang() { awal({ bat: 'lama' }); colokBaru.visible = true; } }),
+      port: kerja({ daya: H.matikanHP(U.nyala, layarBaru, 1), kunci: 'port', nama: 'Bersihkan port cas', LANGKAH: LANGKAH_P, tata: TATA_P, bagian: { hp: B.Rangka }, dasar: () => (hp.position.y > .4 ? TEGAK.clone().add(HPX) : HPX), penyangga: true, ulang() { awal({ port: true }); berdiri(0); colokBaru.visible = true; } }),
       air: kerja({ kunci: 'air', nama: 'Keringkan HP kena air', LANGKAH: LANGKAH_A, tata: TATA_A, bagian: { hp: B.Rangka }, ulang() { awal({}); colokBaru.visible = true; U.nyala.visible = false; AIR.kotori(); KARAT.kotori(); } })
     }
   };
